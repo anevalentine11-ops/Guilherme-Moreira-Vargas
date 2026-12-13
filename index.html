@@ -2,124 +2,249 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operação Gaúcho</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operação Gaúcho</title>
 
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #f5eee2;
-      color: #263b55;
-      font-family: Georgia, serif;
-      display: grid;
-      place-items: center;
-      padding: 22px;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    .game {
-      width: 100%;
-      max-width: 480px;
-      background: #fffaf1;
-      border: 2px solid #263b55;
-      border-radius: 18px;
-      padding: 30px 22px;
-      text-align: center;
-      box-shadow: 7px 7px 0 #263b55;
-    }
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #17152e, #34305a);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
 
-    .tag {
-      color: #a74747;
-      letter-spacing: 3px;
-      font-size: 11px;
-      font-weight: bold;
-    }
+main {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 25px;
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  border-radius: 22px;
+}
 
-    h1 { font-size: 34px; margin-bottom: 8px; }
+h1 {
+  color: #f5d58a;
+  font-size: 32px;
+}
 
-    p { line-height: 1.6; }
+h2 {
+  color: #f5d58a;
+}
 
-    button {
-      background: #263b55;
-      color: white;
-      border: 0;
-      border-radius: 9px;
-      padding: 14px 22px;
-      font-size: 16px;
-      cursor: pointer;
-      margin-top: 15px;
-    }
+p {
+  line-height: 1.6;
+}
 
-    button:hover { background: #a74747; }
+button {
+  background: #f5d58a;
+  color: #292342;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 22px;
+  margin: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
 
-    .hidden { display: none; }
+button:hover {
+  transform: scale(1.04);
+}
 
-    .progress {
-      color: #a74747;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-  </style>
+.tela {
+  display: none;
+}
+
+.tela.ativa {
+  display: block;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+.fotos {
+  position: relative;
+  width: 100%;
+  margin: 20px auto;
+}
+
+.fotos img {
+  width: 100%;
+  display: block;
+  border-radius: 12px;
+}
+
+.ponto {
+  position: absolute;
+  width: 10%;
+  height: 12%;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+}
+
+.ponto.encontrado {
+  border: 3px solid #65e6a1;
+  background: #65e6a133;
+}
+
+.presentes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.presente {
+  font-size: 55px;
+  padding: 20px;
+  background: #ffffff18;
+  border-radius: 18px;
+}
+
+#carta {
+  display: none;
+  background: #fff5dc;
+  color: #332744;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 20px;
+  text-align: left;
+  line-height: 1.7;
+}
+</style>
 </head>
 
 <body>
-  <main class="game">
-    <section id="inicio">
-      <div class="tag">ARQUIVO CONFIDENCIAL Nº 001</div>
-      <h1>Operação Gaúcho</h1>
-      <p>Uma investigação de extrema importância foi iniciada.</p>
-      <p>Três etapas. Um mistério. Um suspeito.</p>
-      <button onclick="comecar()">Começar investigação</button>
-    </section>
 
-    <section id="fase1" class="hidden">
-      <div class="progress">ETAPA 01 DE 03</div>
-      <h1>O teste da louça</h1>
-    
-<p>Encontre as sete diferenças entre as imagens!</p>
+<main>
 
-<div class="imagens-jogo">
-  <img src="file_000000001960820ea9fbec9cee3fdcf7.png" alt="Imagem dos gatinhos lavando a louça">
-</div>
+<section id="inicio" class="tela ativa">
+  <h1>Operação Gaúcho</h1>
+  <p>Uma missão foi preparada especialmente para você.</p>
+  <p>Três desafios. Três etapas. Um último mistério.</p>
+  <button onclick="mostrar('fase1')">Começar investigação</button>
+</section>
 
-<p>Observe bem as duas versões e encontre as diferenças!</p>
+<section id="fase1" class="tela">
+  <h2>Fase 1 — Olhos de águia</h2>
+  <p>Encontre as sete diferenças entre as imagens!</p>
 
-<button onclick="proxima(1)">Continuar</button>
+  <div class="fotos">
+    <img src="file_000000001960820eb2734e200945e551.png"
+         alt="Duas imagens de um gatinho lavando a louça">
 
-    </section>
+    <!-- Áreas clicáveis aproximadas; ajustaremos depois. -->
+    <button class="ponto" style="left:72%;top:10%" onclick="achar(this)"></button>
+    <button class="ponto" style="left:85%;top:25%" onclick="achar(this)"></button>
+    <button class="ponto" style="left:65%;top:40%" onclick="achar(this)"></button>
+    <button class="ponto" style="left:90%;top:48%" onclick="achar(this)"></button>
+    <button class="ponto" style="left:72%;top:65%" onclick="achar(this)"></button>
+    <button class="ponto" style="left:88%;top:75%" onclick="achar(this)"></button>
+    <button class="ponto" style="left:60%;top:85%" onclick="achar(this)"></button>
+  </div>
 
-    <section id="fase2" class="hidden">
-      <div class="progress">ETAPA 02 DE 03</div>
-      <h1>Interrogatório</h1>
-      <p>Será que você conhece tão bem a si mesmo?</p>
-      <button onclick="proxima(2)">Continuar</button>
-    </section>
+  <p>Diferenças encontradas: <span id="contador">0</span>/7</p>
+  <p id="mensagem"></p>
+  <button id="continuar1" style="display:none" onclick="mostrar('fase2')">
+    Continuar
+  </button>
+</section>
 
-    <section id="fase3" class="hidden">
-      <div class="progress">ETAPA 03 DE 03</div>
-      <h1>Presentes misteriosos</h1>
-      <p>Três presentes foram encontrados. Um deles guarda uma mensagem especial.</p>
-      <button onclick="alert('Uma surpresa espera por você!')">Abrir presente</button>
-    </section>
-  </main>
+<section id="fase2" class="tela">
+  <h2>Fase 2 — Será que você me conhece?</h2>
+  <p>Responda às perguntinhas para continuar a investigação.</p>
 
-  <script>
-    function mostrar(id) {
-      document.querySelectorAll('main section').forEach(
-        s => s.classList.add('hidden')
-      );
-      document.getElementById(id).classList.remove('hidden');
-    }
+  <input placeholder="Qual é seu apelido?" />
+  <input placeholder="Qual é seu cantor favorito?" />
+  <input placeholder="Qual é a nossa piada interna?" />
 
-    function comecar() {
-      mostrar('fase1');
-    }
+  <button onclick="mostrar('fase3')">Finalizar perguntas</button>
+</section>
 
-    function proxima(fase) {
-      mostrar(fase === 1 ? 'fase2' : 'fase3');
-    }
-  </script>
+<section id="fase3" class="tela">
+  <h2>Fase 3 — O último mistério</h2>
+  <p>Três presentes estão esperando por você.</p>
+  <p>Escolha um deles. Só um guarda a surpresa.</p>
+
+  <div class="presentes">
+    <button class="presente" onclick="abrirPresente(this)">🎁</button>
+    <button class="presente" onclick="abrirPresente(this)">🎁</button>
+    <button class="presente" onclick="abrirPresente(this)">🎁</button>
+  </div>
+
+  <div id="carta">
+    <h2>Uma cartinha para você 💌</h2>
+    <p>
+      Parabéns, você chegou ao final.
+      Às vezes, quando não sei lidar com o que estou sentindo,
+      acabo me fechando e me afastando.
+      Sei que te ignorar hoje não foi legal e sinto muito por
+      ter te magoado.
+      Gosto muito da nossa amizade e não queria que um momento
+      difícil meu acabasse te machucando.
+      Não precisa responder agora; só queria que você soubesse.
+    </p>
+    <p>— De alguém que gosta muito da sua amizade ❤️</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+function mostrar(id) {
+  document.querySelectorAll('.tela').forEach(tela => {
+    tela.classList.remove('ativa');
+  });
+
+  document.getElementById(id).classList.add('ativa');
+}
+
+let encontrados = 0;
+
+function achar(botao) {
+  if (botao.classList.contains('encontrado')) return;
+
+  botao.classList.add('encontrado');
+  encontrados++;
+
+  document.getElementById('contador').textContent = encontrados;
+
+  if (encontrados === 7) {
+    document.getElementById('mensagem').textContent =
+      'Missão cumprida! Você encontrou todas as diferenças!';
+    document.getElementById('continuar1').style.display = 'inline-block';
+  }
+}
+
+let presenteAberto = false;
+
+function abrirPresente(botao) {
+  if (presenteAberto) return;
+
+  presenteAberto = true;
+  botao.textContent = '💌';
+
+  document.getElementById('carta').style.display = 'block';
+}
+</script>
+
 </body>
 </html>
