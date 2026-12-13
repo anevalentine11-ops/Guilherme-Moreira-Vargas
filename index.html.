@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operação Gaúcho</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #101827, #273b50, #172333);
+  color: #f5eee2;
+  text-align: center;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 700px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+h1 {
+  font-size: 38px;
+  color: #e7bd78;
+}
+
+h2 {
+  color: #e7bd78;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.card {
+  background: #ffffff12;
+  border: 1px solid #d9b77966;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 25px 0;
+  box-shadow: 0 10px 30px #0004;
+}
+
+button {
+  background: #d9b779;
+  color: #172333;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 22px;
+  margin: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #f0d49e;
+  transform: scale(1.03);
+}
+
+input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  width: 90%;
+  max-width: 350px;
+  margin: 10px;
+  font-size: 16px;
+}
+
+.hidden {
+  display: none;
+}
+
+.presentes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.presente {
+  font-size: 55px;
+  background: #ffffff12;
+  border: 1px solid #d9b779;
+  border-radius: 15px;
+  padding: 20px;
+}
+
+#resultado {
+  color: #e7bd78;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<section id="inicio">
+  <h1>OPERAÇÃO GAÚCHO</h1>
+  <p>Uma missão confidencial foi iniciada...</p>
+
+  <div class="card">
+    <h2>AGENTE, PRECISAMOS DE VOCÊ.</h2>
+    <p>
+      Existem três etapas para concluir esta investigação.
+      Sua missão é prestar atenção, usar a memória
+      e, principalmente, não desistir.
+    </p>
+    <p><i>Boa sorte, agente.</i></p>
+    <button onclick="irPara('fase1')">COMEÇAR INVESTIGAÇÃO</button>
+  </div>
+</section>
+
+<section id="fase1" class="hidden">
+  <h2>FASE 01 — OBSERVAÇÃO</h2>
+  <div class="card">
+    <p>
+      Sua primeira missão é encontrar 7 diferenças
+      entre duas imagens.
+    </p>
+    <p>As imagens serão adicionadas aqui depois!</p>
+    <p id="contador">Diferenças encontradas: 0/7</p>
+    <button onclick="irPara('fase2')">Continuar (modo teste)</button>
+  </div>
+</section>
+
+<section id="fase2" class="hidden">
+  <h2>FASE 02 — MEMÓRIA</h2>
+  <div class="card">
+    <p>Vamos testar o quanto você conhece seus próprios dados de agente.</p>
+
+    <p>1. Qual é seu apelido nesta investigação?</p>
+    <input id="q1" placeholder="Sua resposta">
+
+    <p>2. Qual é seu cantor favorito?</p>
+    <input id="q2" placeholder="Sua resposta">
+
+    <p>3. Qual é a piada interna envolvendo lavar a louça?</p>
+    <input id="q3" placeholder="Sua resposta">
+
+    <button onclick="irPara('fase3')">Finalizar perguntas</button>
+  </div>
+</section>
+
+<section id="fase3" class="hidden">
+  <h2>FASE 03 — O MISTÉRIO</h2>
+  <div class="card">
+    <p>Três presentes foram encontrados.</p>
+    <p>Somente um deles contém a última mensagem.</p>
+
+    <div class="presentes">
+      <button class="presente" onclick="abrir(1)">🎁</button>
+      <button class="presente" onclick="abrir(2)">🎁</button>
+      <button class="presente" onclick="abrir(3)">🎁</button>
+    </div>
+
+    <p id="resultado"></p>
+  </div>
+</section>
+
+<section id="final" class="hidden">
+  <h1>MISSÃO CONCLUÍDA</h1>
+  <div class="card">
+    <h2>Uma última coisa...</h2>
+    <p>
+      Às vezes, quando não sei lidar com o que estou sentindo,
+      acabo me fechando e me afastando.
+      Sei que te ignorar hoje não foi legal e sinto muito
+      por ter te magoado.
+    </p>
+    <p>
+      Gosto muito da nossa amizade e não queria que
+      um momento difícil meu acabasse te machucando.
+    </p>
+    <p>
+      Não precisa responder agora.
+      Só queria que você soubesse. ❤️
+    </p>
+    <p><i>Fim da investigação.</i></p>
+  </div>
+</section>
+
+</main>
+
+<script>
+function irPara(id) {
+  document.querySelectorAll("main section").forEach(sec => {
+    sec.classList.add("hidden");
+  });
+
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function abrir(numero) {
+  if (numero === 2) {
+    irPara("final");
+  } else {
+    document.getElementById("resultado").innerText =
+      "Parece que não é este... Tente outro presente!";
+  }
+}
+</script>
+
+</body>
+</html>
