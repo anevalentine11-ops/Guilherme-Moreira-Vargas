@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operação Gaúcho</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5eee2;
+      color: #263b55;
+      font-family: Georgia, serif;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+    }
+
+    .game {
+      width: 100%;
+      max-width: 480px;
+      background: #fffaf1;
+      border: 2px solid #263b55;
+      border-radius: 18px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 7px 7px 0 #263b55;
+    }
+
+    .tag {
+      color: #a74747;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    h1 { font-size: 34px; margin-bottom: 8px; }
+
+    p { line-height: 1.6; }
+
+    button {
+      background: #263b55;
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 14px 22px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover { background: #a74747; }
+
+    .hidden { display: none; }
+
+    .progress {
+      color: #a74747;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="game">
+    <section id="inicio">
+      <div class="tag">ARQUIVO CONFIDENCIAL Nº 001</div>
+      <h1>Operação Gaúcho</h1>
+      <p>Uma investigação de extrema importância foi iniciada.</p>
+      <p>Três etapas. Um mistério. Um suspeito.</p>
+      <button onclick="comecar()">Começar investigação</button>
+    </section>
+
+    <section id="fase1" class="hidden">
+      <div class="progress">ETAPA 01 DE 03</div>
+      <h1>O teste da louça</h1>
+      <p>Encontre as sete diferenças entre as imagens.</p>
+      <p><em>Imagens confidenciais serão inseridas aqui.</em></p>
+      <button onclick="proxima(1)">Continuar</button>
+    </section>
+
+    <section id="fase2" class="hidden">
+      <div class="progress">ETAPA 02 DE 03</div>
+      <h1>Interrogatório</h1>
+      <p>Será que você conhece tão bem a si mesmo?</p>
+      <button onclick="proxima(2)">Continuar</button>
+    </section>
+
+    <section id="fase3" class="hidden">
+      <div class="progress">ETAPA 03 DE 03</div>
+      <h1>Presentes misteriosos</h1>
+      <p>Três presentes foram encontrados. Um deles guarda uma mensagem especial.</p>
+      <button onclick="alert('Uma surpresa espera por você!')">Abrir presente</button>
+    </section>
+  </main>
+
+  <script>
+    function mostrar(id) {
+      document.querySelectorAll('main section').forEach(
+        s => s.classList.add('hidden')
+      );
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function comecar() {
+      mostrar('fase1');
+    }
+
+    function proxima(fase) {
+      mostrar(fase === 1 ? 'fase2' : 'fase3');
+    }
+  </script>
+</body>
+</html>
